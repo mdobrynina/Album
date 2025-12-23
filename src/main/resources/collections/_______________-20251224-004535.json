@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Новая коллекция",
+    "slides": [
+      {
+        "imagePath": "/slides/test1.jpg",
+        "tags": [
+          "вппвпавпвап",
+          "иапипип"
+        ],
+        "note": "впвапвапавпавп",
+        "animation": "FADE"
+      },
+      {
+        "imagePath": "/slides/test2.jpg",
+        "tags": [
+          "neutral"
+        ],
+        "note": "",
+        "animation": "SLIDE_FADE"
+      },
+      {
+        "imagePath": "/slides/wallpaperflare_com_wallpaper-4-59b92b4a-9df8-454d-8c84-195c912462d4.jpg",
+        "tags": [
+          "neutral"
+        ],
+        "note": "",
+        "animation": "FADE"
+      }
+    ]
+  }
+]

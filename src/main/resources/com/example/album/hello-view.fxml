@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.album.HelloController">
+
+    <!-- ЦЕНТР: изображение + эмоции -->
+    <center>
+        <VBox spacing="10"
+              alignment="TOP_CENTER"
+              style="-fx-padding: 10;">
+            <StackPane>
+                <ImageView fx:id="imageView"
+                           fitWidth="600"
+                           fitHeight="400"
+                           preserveRatio="true"/>
+            </StackPane>
+
+            <Label fx:id="noteDisplayLabel"
+                   wrapText="true"
+                   prefWidth="600"
+                   style="-fx-font-size: 14;
+                          -fx-text-fill: #2c3340;
+                          -fx-padding: 5 0 0 0;"/>
+
+            <FlowPane fx:id="tagsBadgePane"
+                      hgap="6"
+                      vgap="6"
+                      prefWidth="600"
+                      style="-fx-padding: 0 0 10 0;"/>
+        </VBox>
+    </center>
+
+    <!-- НИЗ: управление -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER"
+              style="-fx-padding: 10;">
+            <Button text="Prev" fx:id="btnPrev"/>
+            <Button text="Play" fx:id="btnPlay"/>
+            <Button text="Pause" fx:id="btnPause"/>
+            <Button text="Next" fx:id="btnNext"/>
+        </HBox>
+    </bottom>
+
+    <!-- ПРАВО: индикатор + заметки -->
+    <right>
+        <VBox spacing="10"
+              alignment="TOP_CENTER"
+              style="-fx-padding: 10;
+                     -fx-border-color: lightgray;
+                     -fx-border-width: 1;">
+
+            <VBox fx:id="indicatorBox"
+                  spacing="5"
+                  alignment="TOP_CENTER"/>
+
+            <HBox spacing="10">
+                <Button text="Сохранить коллекцию"
+                        fx:id="btnSaveCollection"/>
+                <Button text="Загрузить коллекцию"
+                        fx:id="btnLoadCollection"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Button text="Добавить слайд"
+                        fx:id="btnAddSlide"/>
+                <Button text="Удалить текущий слайд"
+                        fx:id="btnRemoveSlide"/>
+            </HBox>
+
+            <VBox spacing="5" prefWidth="250">
+                <Label text="Анимация появления:"/>
+                <ComboBox fx:id="animationComboBox"/>
+            </VBox>
+
+            <VBox spacing="5" prefWidth="250">
+                <Label text="Заметка:"/>
+                <TextArea fx:id="noteArea"
+                          prefRowCount="5"
+                          wrapText="true"/>
+                <HBox spacing="5"
+                      alignment="CENTER_RIGHT">
+                    <Button text="Добавить заметку"
+                            fx:id="btnAddNote"/>
+                    <Button text="Удалить заметку"
+                            fx:id="btnDeleteNote"/>
+                </HBox>
+            </VBox>
+
+            <Label text="Теги:"/>
+            <ListView fx:id="tagsListView"
+                      prefHeight="120"/>
+            <HBox spacing="5">
+                <TextField fx:id="tagsField"
+                           promptText="family, trip, и т.д."
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Добавить тег"
+                        fx:id="btnAddTag"/>
+            </HBox>
+            <Button text="Удалить выбранный тег"
+                    fx:id="btnRemoveTag"/>
+
+        </VBox>
+    </right>
+
+</BorderPane>
